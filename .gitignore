@@ -5,3 +5,5 @@ data/manual-undo.json
 data/snapshots/
 *.log
 .DS_Store
+
+# 提交前必须重算全量 SHA-256 并写入提交信息正文（见 README「完整性校验」）
