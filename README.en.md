@@ -6,7 +6,7 @@ This is a **non-commercial open-source project**. Copyright is jointly owned by 
 > The Chinese text of [LICENSE](LICENSE) is the authoritative legal document. This English page is a courtesy translation for reference only; if there is any discrepancy, the Chinese version prevails.
 
 ### Full Copyright Evidence
-This repository discloses **only a minimal runnable proof subset** of five innovative capabilities, solely to demonstrate original authorship and copyright ownership. All complete implementations — the server main program, the full import recognition engine, the zero-dependency XLSX reader/writer, the complete natural-language rule engine, the front-end UI and 3D rendering, deployment scripts and release packages — are held exclusively by the six co-authors listed above. The full commit history, with immutable timestamps, is archived in the authors' private GitHub repository `RackAtlas-full`.
+This repository discloses **only a minimal runnable proof subset** of six innovative capabilities, solely to demonstrate original authorship and copyright ownership. All complete implementations — the server main program, the full import recognition engine, the zero-dependency XLSX reader/writer, the complete natural-language rule engine, the front-end UI and 3D rendering, deployment scripts and release packages — are held exclusively by the six co-authors listed above. The full commit history, with immutable timestamps, is archived in the authors' private GitHub repository `RackAtlas-full`.
 
 The Git hash of this repository's first public commit, `44c37598dc83653d7101900ab3631ad2733327d3`, is uniquely bound to the first-commit hash of the full project in the private repository, `c93e7ba378d2fd8dbc33f0f773d511ddb9d3bd1d`. The pair can be cross-verified during copyright examination and serves as supporting evidence of authorship.
 
@@ -20,11 +20,11 @@ Four-level structure: **rooms → rack columns → racks → U-position devices*
 
 The design goal is **fully offline, zero npm dependencies, single-JSON storage**: one `server.js` serves the app, one `data/rack.json` holds every room, rack and device. Windows and Linux packages work out of the box, which suits intranet and air-gapped data-center operations.
 
-This repository is its **minimal runnable proof subset**: it publishes only the core logic and self-check scripts for five innovative capabilities, and no complete implementation.
+This repository is its **minimal runnable proof subset**: it publishes only the core logic and self-check scripts for six innovative capabilities, and no complete implementation.
 
 ## Scope (Minimal Proof Subset)
 
-This repository **deliberately publishes no complete implementation**. It contains only a **minimal runnable proof subset** of five innovative capabilities, demonstrating that these features were originally implemented in this project and establishing copyright ownership:
+This repository **deliberately publishes no complete implementation**. It contains only a **minimal runnable proof subset** of six innovative capabilities, demonstrating that these features were originally implemented in this project and establishing copyright ownership:
 
 | Innovation | Proof subset | Runnable self-check |
 |---|---|---|
@@ -33,14 +33,15 @@ This repository **deliberately publishes no complete implementation**. It contai
 | Manual-operation undo and recent changes | `lib/undo-public-demo.js` | `node examples/undo-demo.js` |
 | Excel / JSON export design | `lib/export-public-demo.js` | `node examples/export-demo.js` |
 | Temporary rack-name format inference during import | `lib/rack-format-public-demo.js` | `node examples/rack-format-demo.js` |
+| Full-store backup and restore | `lib/backup-public-demo.js` | `node examples/backup-demo.js` |
 
-All five self-check scripts are pure in-memory, dependency-free, offline and write nothing to disk. Run them directly with `node`; all assertions pass.
+All six self-check scripts are pure in-memory, dependency-free, offline and write nothing to disk. Run them directly with `node`; all assertions pass.
 
 **Not included in this repository**: any server main program, HTTP endpoint implementation, UI page, stylesheet, front-end interaction component, 3D rendering **code or asset files**, static file server, the full import recognition engine, the zero-dependency XLSX engine, the complete AI rule engine, system administration, or deployment scripts. All of those exist only in the private repository `RackAtlas-full`, to keep the source code safe.
 
 The five images under `docs/screenshots/` are **rendered screenshots of the interface**, used only by this README to illustrate what the product looks like. They contain no source code and cannot be used to reconstruct the interface. The repository contains no `.html`, `.css` or front-end `.js` files.
 
-## The Five Innovations
+## The Six Innovations
 
 1. **Device ↔ network-switch port linkage**: enter only the uplink switch serial number and port on a device, and the system locates the switch and lights up that port automatically. VLAN changes are synchronized back to the port, port conflicts are never silently overwritten, and decommissioning a device turns off only the ports it occupied. Proof subset: `lib/linkage.js`; notes: `docs/创新功能说明.md`.
 2. **Natural-language commands tolerant of messy input**: "change data with one sentence" handles typos, colloquialisms, garbled phrasing, multiple commands separated by Chinese semicolons, questions that must not be misread as writes, port ranges and power-related terms. Only a tiny capability proof subset is published (about 220 lines versus 5,190 lines of the full implementation; fewer than 20 lines are verbatim). The complete rule table, action table, plan execution, LLM fallback, system prompt and front-end interaction are not included. Notes: `docs/AI创新功能说明.md`.
@@ -48,11 +49,13 @@ The five images under `docs/screenshots/` are **rendered screenshots of the inte
 4. **Excel / JSON export design**: whitelist parsing of export options (format, coloring mode, hyperlinks, room scope, file name, detail type) plus validation of custom color mappings. Proof subset: `lib/export-public-demo.js`; notes: `docs/撤销与导出功能说明.md`.
 5. **Temporary rack-name format inference during import**: when the built-in rules cannot handle a rack-name style such as `101机房A01`, `A区01`, `1F-A01` or `A栋01`, the user types one real rack name as a sample and the system infers the "room / column / index" structure from that sample and parses the whole batch accordingly. It applies to the current import only, never misreads names that do not match the sample, and falls back to the built-in rules on failure. Proof subset: `lib/rack-format-public-demo.js`; notes: `docs/创新功能说明.md`.
 
+6. **Full-store backup and restore**: automatic scheduled backup (data plus the most recent 7 days of operation history), skipped when data is unchanged to save space, daily cleanup that always keeps the newest copy and the last copy of each version, only the latest pre-restore snapshot retained, and one-click full-store restore with automatic rollback on failure. Proof subset: `lib/backup-public-demo.js`; notes: `docs/备份与还原功能说明.md`.
+
 ## Proof Subset Files
 
-- `lib/linkage.js`, `lib/nl-public-demo.js`, `lib/undo-public-demo.js`, `lib/export-public-demo.js`, `lib/rack-format-public-demo.js`: five self-contained proof modules, each a **tiny verbatim extract plus a minimal demonstration-level implementation** of the corresponding logic in the full project.
-- `examples/linkage-demo.js`, `examples/nl-demo.js`, `examples/undo-demo.js`, `examples/export-demo.js`, `examples/rack-format-demo.js`: five runnable self-checks.
-- `docs/创新功能说明.md`, `docs/AI创新功能说明.md`, `docs/撤销与导出功能说明.md`: innovation notes and disclosure boundaries (in Chinese).
+- `lib/linkage.js`, `lib/nl-public-demo.js`, `lib/undo-public-demo.js`, `lib/export-public-demo.js`, `lib/rack-format-public-demo.js`, `lib/backup-public-demo.js`: six self-contained proof modules, each a **tiny verbatim extract plus a minimal demonstration-level implementation** of the corresponding logic in the full project.
+- `examples/linkage-demo.js`, `examples/nl-demo.js`, `examples/undo-demo.js`, `examples/export-demo.js`, `examples/rack-format-demo.js`, `examples/backup-demo.js`: six runnable self-checks.
+- `docs/创新功能说明.md`, `docs/AI创新功能说明.md`, `docs/撤销与导出功能说明.md`, `docs/备份与还原功能说明.md`: innovation notes and disclosure boundaries (in Chinese).
 - `docs/screenshots/`: five interface screenshots (`01-portal-overview` / `02-room-3d` / `03-rack-u-positions` / `04-import` / `05-nl-command`), for illustration only, containing no source code.
 - `LICENSE`, `README.md`, `README.en.md`, `package.json`, `.gitattributes`, `.gitignore`: license, bilingual documentation and minimal project configuration.
 
