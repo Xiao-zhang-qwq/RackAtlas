@@ -97,3 +97,9 @@ For open-source and copyright matters — licensing enquiries, copyright verific
 **zyx.05@qq.com**
 
 This address is a contact channel published voluntarily by the authors and is not part of any data-center operational data.
+
+---
+
+## Status note — 2026-12-17
+
+No change to the public scope: this repository remains the minimal proof subset and does not add internal implementations such as P4b authentication. The private full-evidence repository RackAtlas-full was synced with the latest internal engineering on 2026-12-17 (final commit 80fb4c6b5e22adb9af35a0e91453c87b06814be5).
