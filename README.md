@@ -36,7 +36,7 @@
 
 **本仓库不包含**：任何服务端主程序、HTTP 接口实现、UI 页面、样式文件、前端交互组件、三维渲染**代码与资源文件**、静态资源服务、完整导入识别引擎、零依赖 XLSX 读写引擎、完整 AI 规则引擎、系统管理或部署脚本。以上完整实现仅在私有仓库 `RackAtlas-full` 存证，以保证源代码安全。
 
-`docs/screenshots/` 下的 5 张图片是**界面渲染截图**，仅用于 README 展示功能形态；它们不含任何源码，也不构成可据此还原界面的素材。仓库内不含任何 `.html` / `.css` / 前端 `.js` 文件。
+`docs/screenshots/2026-12-18/` 下的 13 张图片是**当前最新界面截图**，仅用于 README 展示功能形态；它们不含任何源码，也不构成可据此还原界面的素材。仓库内不含任何 `.html` / `.css` / 前端 `.js` 文件。
 
 ## 七项创新能力
 
@@ -55,48 +55,30 @@
 - `lib/linkage.js`、`lib/nl-public-demo.js`、`lib/undo-public-demo.js`、`lib/export-public-demo.js`、`lib/rack-format-public-demo.js`、`lib/backup-public-demo.js`、`lib/auth-public-demo.js`：七个独立、自包含的证明模块（每个都是全量工程对应逻辑的**极小逐字摘录 + 演示级最小实现**）。
 - `examples/linkage-demo.js`、`examples/nl-demo.js`、`examples/undo-demo.js`、`examples/export-demo.js`、`examples/rack-format-demo.js`、`examples/backup-demo.js`、`examples/auth-demo.js`：七个可运行自检。
 - `docs/创新功能说明.md`、`docs/AI创新功能说明.md`、`docs/撤销与导出功能说明.md`、`docs/备份与还原功能说明.md`、`docs/认证与权限功能说明.md`：创新点与公开边界说明。
-- `docs/screenshots/`：5 张历史界面截图（`01-portal-overview` / `02-room-3d` / `03-rack-u-positions` / `04-import` / `05-nl-command`）；**2026-12-17 最新截图**见 `docs/screenshots/p4b-2026-12-17/`（9 张，含新版登录页），仅作展示，不含源码。
+- `docs/screenshots/`：**2026-12-18 最新 13 张界面截图**见 `docs/screenshots/2026-12-18/`（当前最新修复后，仅作展示，不含源码）。
 - `LICENSE`、`README.md`、`README.en.md`、`package.json`、`.gitattributes`、`.gitignore`：版权协议、双语文档与最小工程配置。
 
 ## 界面示例
 
-以下截图来自**完整工程的实际运行界面**（演示数据），仅用于展示功能形态：
+以下为 **2026-12-18 当前最新修复后**的实际运行界面截图（隔离演示数据，1200×900），仅用于展示功能形态：
 
-**① 机房资产总览** —— 机房卡片、机柜 / 设备 / 使用率统计、最近变更、容量概览
-
-![机房资产总览](docs/screenshots/01-portal-overview.jpg)
-
-**② 三维机房** —— 机柜列排布、顶盖电力条、按柜名 / SN 定位、视角漫游
-
-![三维机房](docs/screenshots/02-room-3d.jpg)
-
-**③ 机柜 U 位台账** —— U 位分布、设备清单、机柜信息与端口状态
-
-![机柜 U 位台账](docs/screenshots/03-rack-u-positions.jpg)
-
-**④ 表格导入** —— 拖拽 xlsx / csv、框选机柜编号与设备样本、临时指定柜名格式
-
-![表格导入](docs/screenshots/04-import.jpg)
-
-**⑤ 一句话改数据** —— 自然语言解析为可确认的变更计划（规则引擎优先）
-
-![一句话改数据](docs/screenshots/05-nl-command.jpg)
+| 截图 | 说明 |
+|---|---|
+| ![01-index-root](docs/screenshots/2026-12-18/01-index-root.png) | 首页（root 登录后） |
+| ![02-room-3d](docs/screenshots/2026-12-18/02-room-3d.png) | 三维机房 |
+| ![03-room-rack-selected](docs/screenshots/2026-12-18/03-room-rack-selected.png) | 机房内选中机柜 |
+| ![04-rack](docs/screenshots/2026-12-18/04-rack.png) | 机柜 U 位台账 |
+| ![05-import](docs/screenshots/2026-12-18/05-import.png) | 表格导入 |
+| ![06-users-admin](docs/screenshots/2026-12-18/06-users-admin.png) | 用户管理独立页面 |
+| ![07-theme-dialog](docs/screenshots/2026-12-18/07-theme-dialog.png) | 主题颜色弹窗 |
+| ![08-404](docs/screenshots/2026-12-18/08-404.png) | 404 固定页 |
+| ![09-login-redesign](docs/screenshots/2026-12-18/09-login-redesign.png) | 登录页（新设计） |
+| ![10-login-inline-error](docs/screenshots/2026-12-18/10-login-inline-error.png) | 登录失败在登录页内联提示（不跳新页面） |
+| ![11-backup-firstrun](docs/screenshots/2026-12-18/11-backup-firstrun.png) | 首次登录的备份位置向导 |
+| ![12-backup-undo](docs/screenshots/2026-12-18/12-backup-undo.png) | 还原后的备份面板（撤销按钮/历史列表） |
+| ![13-root-404-home](docs/screenshots/2026-12-18/13-root-404-home.png) | 9443 错误地址 404 页（返回首页可回主站） |
 
 > 界面标题「IDC 机房运维」是产品自身的界面标题，项目对外名称为 **RackAtlas 机柜图谱**。截图中全部为虚构演示数据（`DEMO-*`、`192.0.2.x`），不含任何真实机房信息。
-
-### 2026-12-17 最新界面截图（P4b）
-
-![01-index-root](docs/screenshots/p4b-2026-12-17/01-index-root.png)
-![02-room-3d](docs/screenshots/p4b-2026-12-17/02-room-3d.png)
-![03-room-rack-selected](docs/screenshots/p4b-2026-12-17/03-room-rack-selected.png)
-![04-rack](docs/screenshots/p4b-2026-12-17/04-rack.png)
-![05-import](docs/screenshots/p4b-2026-12-17/05-import.png)
-![06-user-panel](docs/screenshots/p4b-2026-12-17/06-user-panel.png)
-![07-theme-dialog](docs/screenshots/p4b-2026-12-17/07-theme-dialog.png)
-![08-404](docs/screenshots/p4b-2026-12-17/08-404.png)
-![09-login-redesign](docs/screenshots/p4b-2026-12-17/09-login-redesign.png)
-
-> 截图来自当前实际运行界面（隔离演示数据）；不含量源码/真实数据。
 
 ## 完整性校验
 
@@ -116,4 +98,4 @@
 ## 2026-12-17 状态说明
 
 新增第七项最小证明子集「账户认证与权限（P4b）」：`lib/auth-public-demo.js` + `examples/auth-demo.js` + `docs/认证与权限功能说明.md`（仅图片算式验证码 HMAC token、权限祖先链、密码策略、批量全查四段纯逻辑，不含完整实现）。
-`docs/screenshots/p4b-2026-12-17/` 新增 9 张 2026-12-17 当前最新界面截图；私有全量存证仓库 RackAtlas-full 已于 2026-12-17 同步最新内部工程（最终提交 80fb4c6b5e22adb9af35a0e91453c87b06814be5）。
+界面截图已全部更新为 `docs/screenshots/2026-12-18/` 的 13 张当前最新修复后截图。
